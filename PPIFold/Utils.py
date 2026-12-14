@@ -280,10 +280,8 @@ def add_iQ_score (file, Path_ccp4) :
     if os.path.isdir("./result_all_vs_all") == True :
         results = []
         CPU = int(multiprocessing.cpu_count()/2)
-        print(file.get_proteins())
         ppi_list = ["./result_all_vs_all/"+ppi for ppi in os.listdir("./result_all_vs_all") if os.path.isdir(os.path.join("./result_all_vs_all", ppi)) and ppi.split("_and_")[0] in file.get_proteins() and ppi.split("_and_")[1] in file.get_proteins()]
         AF_version = "2"
-        print(ppi_list)
         with multiprocessing.Pool(CPU) as pool : #just run scoring for interactions without score
             tasks = [(ppi, file, AF_version, Path_ccp4) for ppi in ppi_list]
             results_iter = pool.imap_unordered(run_scoring, tasks)
